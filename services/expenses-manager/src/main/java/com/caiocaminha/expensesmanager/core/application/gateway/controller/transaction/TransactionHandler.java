@@ -2,11 +2,11 @@ package com.caiocaminha.expensesmanager.core.application.gateway.controller.tran
 
 import com.caiocaminha.expensesmanager.core.application.gateway.controller.transaction.dto.TransactionDetailsDto;
 import com.caminha.postgresutils.utils.utils.transactional.CustomTransactional;
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.Category;
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetails;
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetailsPort;
-import com.caiocaminha.expensesmanager.core.domain.user.UserDetailsRequest;
-import com.caiocaminha.expensesmanager.core.domain.user.UserDetailsPort;
+import com.caminha.expensesmanager.domain.transactionDetails.Category;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetails;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetailsPort;
+import com.caminha.expensesmanager.domain.user.UserDetailsRequest;
+import com.caminha.expensesmanager.domain.user.UserDetailsPort;
 import com.caiocaminha.expensesmanager.core.usecase.CreateTransactionUseCase;
 import com.univocity.parsers.common.ParsingContext;
 import com.univocity.parsers.common.ResultIterator;

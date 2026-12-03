@@ -4,7 +4,7 @@ plugins {
 }
 
 
-group = "com.caminha.javadailyexpenses"
+group = "com.caminha.redisutils"
 version = "unspecified"
 
 repositories {

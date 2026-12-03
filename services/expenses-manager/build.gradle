@@ -1,6 +1,7 @@
 plugins {
 	id 'java'
 	id 'daily-expenses-management.spring-library'
+	id 'daily-expenses-management.spring'
 }
 
 group = 'com.caiocaminha'
@@ -17,33 +18,33 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.data:spring-data-r2dbc'
-	implementation 'org.postgresql:postgresql'
-	implementation 'org.postgresql:r2dbc-postgresql'
-	implementation 'io.r2dbc:r2dbc-pool'
-
 	//OBSERVABILITY DEPENDENCIES
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 
 
-	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.0'
-
-    implementation 'tools.jackson.dataformat:jackson-dataformat-csv:3.0.0'
 
 //	implementation ':postgres-utils'
 
-	implementation project(':utils:postgres-utils')
+	implementation project(':services:expenses-manager:modules:application:gateway:r2dbc')
+	implementation project(':services:expenses-manager:modules:domain')
 	implementation project(':utils:kafka-utils')
 	implementation project(':utils:kafka-outbox')
 
-    compileOnly 'org.projectlombok:lombok:1.18.30'
-    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
-    implementation 'org.liquibase:liquibase-core:5.0.1'
+
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	testImplementation "org.testcontainers:testcontainers-postgresql:2.0.5"
+	testImplementation "org.testcontainers:testcontainers:2.0.5"
+	testImplementation "org.testcontainers:testcontainers-junit-jupiter:2.0.5"
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+
+	testImplementation(platform('org.junit:junit-bom:6.1.3'))
+	testImplementation('org.junit.jupiter:junit-jupiter')
 
     // https://mvnrepository.com/artifact/org.springframework/spring-aop
 //    implementation 'org.springframework:spring-aop:7.0.0-RC1'

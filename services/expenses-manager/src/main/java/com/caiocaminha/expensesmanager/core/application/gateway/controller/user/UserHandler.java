@@ -1,7 +1,7 @@
 package com.caiocaminha.expensesmanager.core.application.gateway.controller.user;
 
-import com.caiocaminha.expensesmanager.core.domain.user.UserDetailsPort;
-import com.caiocaminha.expensesmanager.core.domain.user.UserEmailNotFoundException;
+import com.caminha.expensesmanager.domain.user.UserDetailsPort;
+import com.caminha.expensesmanager.domain.user.UserEmailNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;

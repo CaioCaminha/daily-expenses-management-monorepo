@@ -1,6 +1,6 @@
 package com.caiocaminha.expensesmanager.core.application.config;
 
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetailsPort;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetailsPort;
 import com.caiocaminha.expensesmanager.core.usecase.CreateTransactionUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

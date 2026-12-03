@@ -1,6 +1,6 @@
 package com.caiocaminha.expensesmanager.core.application.gateway.extractor;
 
-import com.caiocaminha.expensesmanager.core.domain.shared.DataExtractorPort;
+import com.caminha.expensesmanager.domain.shared.DataExtractorPort;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;

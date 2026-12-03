@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'daily-expenses-management.spring-library'
+    id 'daily-expenses-management.spring'
+}
+
+group = 'com.caminha.expensesmanager.application.gateway.r2dbc'
+version = 'unspecified'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation project(':services:expenses-manager:modules:domain')
+    implementation project(':utils:kafka-outbox')
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation project(':utils:postgres-utils')
+    implementation 'org.springframework.data:spring-data-r2dbc'
+    implementation 'org.postgresql:postgresql'
+    implementation 'org.postgresql:r2dbc-postgresql'
+    implementation 'io.r2dbc:r2dbc-pool'
+    implementation 'org.liquibase:liquibase-core:5.0.1'
+}
+
+test {
+    useJUnitPlatform()
+}

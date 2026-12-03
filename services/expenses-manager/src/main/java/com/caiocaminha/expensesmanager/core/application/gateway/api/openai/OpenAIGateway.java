@@ -1,6 +1,6 @@
 package com.caiocaminha.expensesmanager.core.application.gateway.api.openai;
 
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetails;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetails;
 
 import java.util.Set;
 

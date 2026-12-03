@@ -1,7 +1,7 @@
 package com.caiocaminha.expensesmanager.core.usecase;
 
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetails;
-import com.caiocaminha.expensesmanager.core.domain.transactionDetails.TransactionDetailsPort;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetails;
+import com.caminha.expensesmanager.domain.transactionDetails.TransactionDetailsPort;
 import tools.jackson.dataformat.csv.CsvMapper;
 
 import java.io.IOException;

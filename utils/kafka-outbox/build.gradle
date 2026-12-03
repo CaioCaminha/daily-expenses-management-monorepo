@@ -2,7 +2,7 @@ plugins {
     id 'daily-expenses-management.spring-library'
 }
 
-group = 'com.caminha.javadailyexpenses'
+group = 'com.caminha.kafkaoutbox'
 version = 'unspecified'
 
 repositories {

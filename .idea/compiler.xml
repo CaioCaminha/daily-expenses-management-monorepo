@@ -7,6 +7,7 @@
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.30/f195ee86e6c896ea47a1d39defbe20eb59cd149d/lombok-1.18.30.jar" />
         </processorPath>
+        <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.main" />
         <module name="daily-expenses-management.services.expenses-manager.main" />
         <module name="daily-expenses-management.utils.kafka-utils.main" />
         <module name="daily-expenses-management.utils.kafka-outbox.main" />
@@ -47,6 +48,9 @@
       <module name="daily-expenses-management.redis-utils.test" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.test" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.test" options="-parameters" />
       <module name="daily-expenses-management.utils.json-utils" options="-parameters" />
       <module name="daily-expenses-management.utils.json-utils.main" options="-parameters" />
