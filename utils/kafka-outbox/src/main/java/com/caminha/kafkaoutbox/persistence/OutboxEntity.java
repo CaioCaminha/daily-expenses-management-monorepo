@@ -1,7 +1,7 @@
 package com.caminha.kafkaoutbox.persistence;
 
 import com.caminha.kafkaoutbox.consumer.OutboxEvent;
-import com.caminha.postgresutils.utils.utils.persistence.PersistableEntity;
+import com.caminha.postgresutils.utils.persistence.PersistableEntity;
 import jakarta.annotation.Nullable;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;

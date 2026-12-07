@@ -1,7 +1,7 @@
 package com.caminha.kafkaoutbox;
 
 import com.caminha.kafkaoutbox.config.OutboxConfigProperties;
-import com.caminha.postgresutils.utils.config.R2DBCConfiguration;
+import com.caminha.postgresutils.config.R2DBCConfiguration;
 import com.caminha.redisutils.ReactiveRedisTemplateUtils;
 import com.caminha.redisutils.RedisRepository;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

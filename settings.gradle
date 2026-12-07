@@ -12,7 +12,6 @@ pluginManagement {
 rootProject.name = 'daily-expenses-management'
 
 
-include 'daily-expenses-management-conventions'
 include 'utils:kafka-utils'
 include 'utils:postgres-utils'
 include 'utils:json-utils'
@@ -27,3 +26,8 @@ include 'services:expenses-manager:modules:domain'
 include 'services:expenses-manager:modules:application:gateway'
 include 'services:expenses-manager:modules:application:gateway:r2dbc'
 include 'services:expenses-manager:modules:domain'
+include 'services:expenses-manager:modules:usecase'
+include 'services:expenses-manager:modules:application:usecase-configuration'
+include 'services:expenses-manager:modules:application:gateway:controller'
+include 'services:expenses-manager:modules:application:gateway:kafka'
+include 'services:expenses-manager:modules:application:gateway:webclient'

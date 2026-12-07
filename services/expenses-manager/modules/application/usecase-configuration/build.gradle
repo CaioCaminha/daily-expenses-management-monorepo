@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'daily-expenses-management.spring-library'
+    id 'daily-expenses-management.spring'
+}
+
+group = 'com.caminha.expensesmanager.application.usecaseconfiguration'
+version = 'unspecified'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation project(':services:expenses-manager:modules:domain')
+    implementation project(':services:expenses-manager:modules:usecase')
+}
+
+test {
+    useJUnitPlatform()
+}

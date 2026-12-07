@@ -1,8 +1,8 @@
 package com.caminha.kafkaoutbox.consumer;
 
-import com.caminha.expensesmanager.domain.RedisRepository;
 import com.caminha.kafkaoutbox.persistence.OutboxPersistenceProvider;
 import com.caminha.kafkautils.publisher.KafkaPublisher;
+import com.caminha.redisutils.RedisRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;

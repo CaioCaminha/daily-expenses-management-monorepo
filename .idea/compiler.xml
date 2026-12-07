@@ -7,8 +7,14 @@
         <processorPath useClasspath="false">
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.30/f195ee86e6c896ea47a1d39defbe20eb59cd149d/lombok-1.18.30.jar" />
         </processorPath>
+        <module name="daily-expenses-management.services.expenses-manager.modules.application.usecase-configuration.main" />
+        <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.kafka.main" />
         <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.main" />
         <module name="daily-expenses-management.services.expenses-manager.main" />
+        <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.controller.main" />
+        <module name="daily-expenses-management.services.expenses-manager.modules.usecase.main" />
+        <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.webclient.main" />
+        <module name="daily-expenses-management.services.expenses-manager.modules.domain.main" />
         <module name="daily-expenses-management.utils.kafka-utils.main" />
         <module name="daily-expenses-management.utils.kafka-outbox.main" />
         <module name="daily-expenses-management.utils.postgres-utils.main" />
@@ -48,9 +54,27 @@
       <module name="daily-expenses-management.redis-utils.test" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.controller" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.controller.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.controller.test" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.kafka" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.kafka.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.kafka.test" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.main" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.r2dbc.test" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.webclient" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.webclient.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.gateway.webclient.test" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.usecase-configuration" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.usecase-configuration.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.application.usecase-configuration.test" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.domain" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.domain.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.domain.test" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.usecase" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.usecase.main" options="-parameters" />
+      <module name="daily-expenses-management.services.expenses-manager.modules.usecase.test" options="-parameters" />
       <module name="daily-expenses-management.services.expenses-manager.test" options="-parameters" />
       <module name="daily-expenses-management.utils.json-utils" options="-parameters" />
       <module name="daily-expenses-management.utils.json-utils.main" options="-parameters" />
