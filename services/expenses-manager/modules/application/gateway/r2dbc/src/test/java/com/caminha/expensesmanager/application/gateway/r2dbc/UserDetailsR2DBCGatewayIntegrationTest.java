@@ -28,7 +28,13 @@ import java.util.UUID;
 //@SpringJUnitConfig
 
 @ActiveProfiles("test")
-public class UserDetailsR2DBCGatewayIntegrationTest extends BaseR2DBCTest{
+@SpringBootTest(
+        classes = {BaseR2DBCTest.class}
+)
+@ContextConfiguration(
+        initializers = {R2DBCApplicationContextInitializer.class}
+)
+public class UserDetailsR2DBCGatewayIntegrationTest {
 
     @Autowired
     UserDetailsR2DBCGateway classUnderTest;
@@ -37,33 +43,13 @@ public class UserDetailsR2DBCGatewayIntegrationTest extends BaseR2DBCTest{
     UserDetailsRepository repository;
 
     @Autowired
-    Environment environment;
-
-    @Autowired
     ConfigurableApplicationContext context;
-
-//    @Container
-//    @ServiceConnection
-//    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:9.6.12");
 
     //todo - find a way of populating properties expected by R2DBCConfiguration when starting the container
 
     @Test
     public void test() {
-        System.out.println("Profiles: " +
-                Arrays.toString(context.getEnvironment().getActiveProfiles()));
-
-        context.getBeansOfType(ConnectionFactory.class).forEach((name, factory) -> {
-            var definition = context.getBeanFactory().getBeanDefinition(name);
-            System.out.printf(
-                    "%s -> %s; defined by %s.%s()%n",
-                    name,
-                    factory.getClass().getName(),
-                    definition.getFactoryBeanName(),
-                    definition.getFactoryMethodName()
-            );
-        });
-
+        context.getBeanFactory();
 
         repository.save(UserDetailsEntity.of(
                 UUID.randomUUID(),
@@ -72,7 +58,7 @@ public class UserDetailsR2DBCGatewayIntegrationTest extends BaseR2DBCTest{
                 "name",
                 "email"
         )).block();
-        Assertions.assertNotNull(repository.findByEmail("email"));
 
+        Assertions.assertNotNull(repository.findByEmail("email"));
     }
 }

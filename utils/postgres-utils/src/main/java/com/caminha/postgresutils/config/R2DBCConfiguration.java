@@ -6,7 +6,11 @@ import io.r2dbc.postgresql.PostgresqlConnectionConfiguration;
 import io.r2dbc.postgresql.PostgresqlConnectionFactory;
 import io.r2dbc.spi.ConnectionFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.autoconfigure.r2dbc.R2dbcConnectionDetails;
+import org.springframework.boot.autoconfigure.service.connection.ConnectionDetails;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.r2dbc.ConnectionFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +22,7 @@ import org.springframework.r2dbc.connection.R2dbcTransactionManager;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 @Slf4j
 @Configuration
@@ -48,7 +53,9 @@ public class R2DBCConfiguration extends AbstractR2dbcConfiguration {
     @Override
     @Bean
     @Profile("!test")
-    public ConnectionPool connectionFactory() {
+    public ConnectionPool connectionFactory(
+            ObjectProvider<R2dbcConnectionDetails> connectionDetails
+    ) {
         log.info("Initializing ConnectionFactory with Connection Pool");
         Map<String, String> options = new HashMap<>();
         options.put("lock_timeout", "10s");
@@ -58,36 +65,50 @@ public class R2DBCConfiguration extends AbstractR2dbcConfiguration {
         options.put("tcp_keepalives_interval", "5s");
         options.put("client_connection_check_interval", "120s");
 
-        ConnectionFactory connectionFactory =  new PostgresqlConnectionFactory(
-                PostgresqlConnectionConfiguration
-                        .builder()
-                        .username(properties.user)
-                        .password(properties.password)
-                        .database(properties.name)
-                        .host(properties.server.host)
-                        .port(properties.server.port)
-                        .options(options)
-                        //adding AlertType to EnumMap
-                        //driver also registers an array variant of the codec alert_type[]
+        ConnectionPool connectionPool = new ConnectionPool();
+
+        Optional.ofNullable(connectionDetails.getIfAvailable())
+                .ifPresentOrElse(
+                        details -> {
+
+                        },
+                        () -> {
+                            ConnectionFactory connectionFactory =  new PostgresqlConnectionFactory(
+                                    PostgresqlConnectionConfiguration
+                                            .builder()
+                                            .username(properties.user)
+                                            .password(properties.password)
+                                            .database(properties.name)
+                                            .host(properties.server.host)
+                                            .port(properties.server.port)
+                                            .options(options)
+                                            //adding AlertType to EnumMap
+                                            //driver also registers an array variant of the codec alert_type[]
 //                        .codecRegistrar(
 //                                EnumCodec.builder()
 //                                        .withEnum("alert_type", AlertType.class)
 //                                        .build()
 //                        )
-                        .build()
-        );
+                                            .build()
+                            );
 
-        // from r2dbc-pool wraps connectionFactory on a ConnectionPool, which manages connection pooling
-        ConnectionPoolConfiguration poolConfiguration = ConnectionPoolConfiguration.builder()
-                .connectionFactory(connectionFactory)
-                .initialSize(16)
-                .maxSize(32)
-                .maxIdleTime(Duration.ofDays(1))
-                .maxLifeTime(Duration.ofDays(3))
-                .maxAcquireTime(Duration.ofSeconds(10))
-                .build();
+                            // from r2dbc-pool wraps connectionFactory on a ConnectionPool, which manages connection pooling
+                            ConnectionPoolConfiguration poolConfiguration = ConnectionPoolConfiguration.builder()
+                                    .connectionFactory(connectionFactory)
+                                    .initialSize(16)
+                                    .maxSize(32)
+                                    .maxIdleTime(Duration.ofDays(1))
+                                    .maxLifeTime(Duration.ofDays(3))
+                                    .maxAcquireTime(Duration.ofSeconds(10))
+                                    .build();
 
-        return new ConnectionPool(poolConfiguration);
+                            connectionPool =  new ConnectionPool(poolConfiguration);
+                        }
+                );
+
+        return
+
+
     }
 
 }
